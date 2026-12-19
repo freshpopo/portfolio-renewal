@@ -1,7 +1,7 @@
 @use '../../variables/variables' as *;
 
 .badge {
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   position: relative;
@@ -15,6 +15,7 @@
   font-weight: 800;
   color: $cream-950;
   text-transform: uppercase;
+  white-space: nowrap;
   background: $cream-500;
   transition: background $transition-time-default;
   &:before {
@@ -54,9 +55,17 @@
   }
 }
 button.badge {
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
     &:before {
       opacity: 1;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .badge::before {
+    transition: none;
   }
 }

@@ -1,107 +1,142 @@
 @use '../variables/variables' as *;
+@use '../resource/phosphor-icons';
 
-header {
-  display: flex;
+.site-header {
   position: sticky;
   top: 0;
-  left: 0;
   z-index: 100;
+  display: flex;
+  justify-content: space-between;
   width: 100%;
   height: $header-height-lg;
-  border-top: 1px solid $cream-100;
-  border-bottom: 1px solid $cream-100;
+  border-block: 1px solid $cream-50;
   font-family: $font-family-en;
   font-weight: 800;
-  background: $cream-950;
+  background-color: $cream-950;
 }
-.logo {
+
+.site-header .logo {
   display: flex;
-  justify-content: center;
+  flex: 0 0 230px;
   align-items: center;
-  width: 230px;
-  height: 100%;
-  border: none;
+  justify-content: center;
+  color: $cream-950;
   font-size: 24px;
-  background-color: $cream-100;
-  &:hover {
-    span {
-      color: transparent;
-    }
-  }
+  line-height: 1;
+  text-decoration: none;
+  background-color: $cream-50;
+
   span {
-    margin-right: 4px;
-    color: $cream-950;
-    transition: color $transition-time-default;
-    @include bgHologram('60deg');
+    @include bgHologram(60deg);
     background-clip: text;
-    animation-name: hologramHorizonMove;
-    animation-iteration-count: infinite;
-    animation-timing-function: ease-in-out;
-    animation-direction: alternate;
-    animation-duration: 5s;
+    transition: color $transition-time-default;
+    animation: hologramHorizonMove 5s ease-in-out infinite alternate;
+  }
+
+  &:hover span,
+  &:focus-visible span {
+    color: transparent;
   }
 }
+
 .header-btn-wrap {
   display: flex;
+  align-items: stretch;
 }
+
 .header-btn {
+  position: relative;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  min-width: 0;
   height: 100%;
-  border: none;
-  border-left: 1px solid $cream-100;
-  color: $cream-100;
-  background: transparent;
-  transition: all $transition-time-default;
-  transition-property: color, background;
-  span, i {
-    display: block;
+  border-left: 1px solid $cream-50;
+  color: $cream-50;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color $transition-time-default;
+
+  span {
     position: relative;
-    z-index: 1;
-    &:after {
-      content: '';
-      display: block;
+    z-index: 0;
+
+    &::after {
       position: absolute;
       top: 50%;
       left: 50%;
       z-index: -1;
-      width: 100%;
+      width: 60px;
       height: 12px;
-      @include bgHologram('to right');
+      content: '';
+      @include bgHologram(to right, 100%);
       opacity: 0;
       transition: opacity $transition-time-default;
     }
   }
-  &:hover {
-    color: $cream-950;
-    @include bgHologram('60deg');
-    animation-name: hologramHorizonMove;
-    animation-iteration-count: infinite;
-    animation-timing-function: ease-in-out;
-    animation-direction: alternate;
-    animation-duration: 5s;
+
+  &.active span::after {
+    opacity: 1;
   }
-  &.active {
-    span:after, i:after {
-      opacity: 1;
-      animation-name: hologramHorizonMove;
-      animation-iteration-count: infinite;
-      animation-timing-function: ease-in-out;
-      animation-direction: alternate;
-      animation-duration: 20s;
-    }
+
+  &:hover,
+  &:focus-visible {
+    color: $cream-950;
+    @include bgHologram(60deg);
+    animation: hologramHorizonMove 5s ease-in-out infinite alternate;
   }
 
   &.text {
     width: 240px;
     padding: 0 12px;
   }
+
   &.icon {
     width: $header-height-lg;
     font-size: 20px;
-    &:last-child {
-      border-right: 1px solid $cream-100;
+    border-right: 1px solid $cream-50;
+  }
+}
+
+.site-header a:focus-visible {
+  z-index: 1;
+  outline: 2px solid $primary;
+  outline-offset: -3px;
+}
+
+@media (max-width: $breakpoint-lg) {
+  .header-btn.text {
+    width: clamp(110px, 20vw, 240px);
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .site-header .logo {
+    flex-basis: 42%;
+    font-size: clamp(14px, 4.5vw, 20px);
+  }
+
+  .header-btn-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .header-btn.text {
+    flex: 1 1 0;
+    width: auto;
+    padding-inline: 6px;
+    font-size: clamp(13px, 3.5vw, 16px);
+
+    span::after {
+      left: 42%;
+      width: 40px;
+      height: 9px;
     }
+  }
+
+  .header-btn.icon {
+    flex: 0 0 44px;
+    font-size: 19px;
   }
 }

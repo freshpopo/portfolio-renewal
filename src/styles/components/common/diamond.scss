@@ -1,81 +1,69 @@
+@use 'sass:math';
 @use '../../variables/variables' as *;
 
-$diamond-md-w: 12px;
-$diamond-md-h: 17px;
-$diamond-lg-w: 20px;
-$diamond-lg-h: 30px;
-
 .diamond {
-  display: flex;
+  display: inline-flex;
+  flex: none;
   align-items: center;
+  vertical-align: middle;
+  color: $cream-100;
+  transition: color $transition-time-default;
+
   svg {
-    width: $diamond-md-w;
-    height: $diamond-md-h;
+    display: block;
+    width: 12px;
+    height: 20px;
+    overflow: visible;
   }
+
   .diamond-path {
-    fill: $cream-100;
+    fill: currentColor;
     fill-opacity: 0.2;
-    stroke: $cream-100;
-    stroke-width: 2px;
-    transition: fill $transition-time-default, stroke $transition-time-default;
+    stroke: currentColor;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
   }
-  // type
-  &.plan {
-    &.active, &:hover {
-      .diamond-path {
-        fill: $warning;
-        stroke: $warning;
+
+  &.small svg { width: 6px; height: 10px; }
+  &.large svg { width: 16px; height: 26.667px; }
+  &.bold .diamond-path { stroke-width: 2px; }
+  &.filled .diamond-path { fill-opacity: 1; }
+
+  &.active,
+  &:hover,
+  .diamond-trigger:hover &,
+  .diamond-trigger:focus-visible & {
+    color: var(--diamond-role-1, #{$cream-100});
+  }
+}
+
+// Interpolate between each project role in order and return to the first color.
+@for $count from 2 through 4 {
+  @keyframes diamond-role-cycle-#{$count} {
+    @for $index from 0 through $count {
+      #{math.div($index, $count) * 100%} {
+        color: var(--diamond-role-#{($index % $count) + 1});
       }
     }
   }
-  &.design {
-    &.active, &:hover {
-      .diamond-path {
-        fill: $secondary;
-        stroke: $secondary;
-      }
+
+  .diamond[data-role-count='#{$count}'] {
+    &:hover,
+    .diamond-trigger:hover &,
+    .diamond-trigger:focus-visible & {
+      animation: diamond-role-cycle-#{$count} #{$count * 1.2s} linear infinite;
     }
   }
-  &.publishing {
-    &.active, &:hover {
-      .diamond-path {
-        fill: $primary;
-        stroke: $primary;
-      }
-    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diamond {
+    transition: none;
   }
-  &.develop {
-    &.active, &:hover {
-      .diamond-path {
-        fill: $help;
-        stroke: $help;
-      }
-    }
-  }
-  // size
-  &.large {
-    svg {
-      width: $diamond-lg-w;
-      height: $diamond-lg-h;
-    }
-    .diamond-path {
-      stroke-width: 1px;
-    }
-  }
-  // thickness
-  &.thin {
-    .diamond-path {
-      stroke-width: 1px;
-    }
-  }
-  &.medium {
-    .diamond-path {
-      stroke-width: 3px;
-    }
-  }
-  &.bold {
-    .diamond-path {
-      stroke-width: 4px;
-    }
+
+  .diamond[data-role-count]:hover,
+  .diamond-trigger:hover .diamond[data-role-count],
+  .diamond-trigger:focus-visible .diamond[data-role-count] {
+    animation: none;
   }
 }

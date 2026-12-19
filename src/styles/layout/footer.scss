@@ -1,13 +1,34 @@
 @use '../variables/variables' as *;
 
-footer {
-  padding: 70px 20px 74px;
-  font-size: 12px;
-  text-align: center;
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 52px 20px;
   color: $cream-400;
+  font-family: $font-family-en;
+  line-height: 1.3;
+  text-align: center;
 }
 
-footer a {
+.footer-copyright {
+  font-size: 12px;
+
+  span {
+    color: $cream-100;
+  }
+}
+
+.footer-email {
   color: inherit;
-  &:hover, &:focus-visible { color: $cream-100; }
+  font-size: 10px;
+  text-decoration: none;
+  transition: color $transition-time-default;
+
+  &:hover,
+  &:focus-visible {
+    color: $cream-100;
+    text-decoration: underline;
+  }
 }
