@@ -1,0 +1,33 @@
+@use '../variables/variables' as *;
+
+html {
+  color-scheme: dark;
+  background-color: $cream-950;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: $cream-100;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+}
+
+.font-en {
+  font-family: $font-family-en;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: $font-family-code;
+}

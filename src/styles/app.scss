@@ -1,0 +1,28 @@
+@use 'resource/fonts';
+@use 'tokens';
+@use 'reset';
+@use 'common/global';
+@use 'common/grid';
+@use 'layout/layout';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'components/common/badge';
+@use 'components/common/button';
+@use 'components/common/diamond';
+@use 'components/common/input';
+@use 'common/common';
+@use 'variables/mixin';
+
+// The legacy Phosphor icon font remains available under resource/ for pages that use it.
+
+@include mixin.keyHologramHorizonMove;
+
+@media (prefers-reduced-motion: reduce) {
+  .logo span,
+  .header-btn,
+  .header-btn span::after,
+  .header-btn i::after {
+    animation: none !important;
+    transition: none;
+  }
+}

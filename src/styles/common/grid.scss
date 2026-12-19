@@ -1,0 +1,43 @@
+@use '../variables/sizes' as *;
+
+$gutter-default: 20px;
+
+@mixin make-grid($columns, $gutter: $gutter-default) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gutter;
+
+  > .col {
+    min-width: 0;
+  }
+
+  > .col-auto {
+    justify-self: start;
+  }
+
+  @for $i from 1 through $columns {
+    > .col-#{$i} {
+      grid-column: span $i;
+      min-width: 0;
+    }
+  }
+
+  @each $key, $width in $breakpoint {
+    @media (min-width: $width) {
+      @for $i from 1 through $columns {
+        > .col-#{$key}-#{$i} {
+          grid-column: span $i;
+          min-width: 0;
+        }
+      }
+    }
+  }
+}
+
+.row {
+  @include make-grid(12);
+}
+
+.row-10 {
+  @include make-grid(10);
+}

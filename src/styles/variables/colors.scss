@@ -1,0 +1,27 @@
+// Sass aliases reference the actual Figma CSS custom properties in tokens.scss.
+$primary: var(--color-default-primary);
+$secondary: var(--color-default-secondary);
+$info: var(--color-default-info);
+$success: var(--color-default-success);
+$warning: var(--color-default-warning);
+$danger: var(--color-default-danger);
+$error: var(--color-default-error);
+$help: var(--color-default-help);
+
+$hologram-100: var(--color-hologram-100);
+$hologram-200: var(--color-hologram-200);
+$hologram-300: var(--color-hologram-300);
+$hologram-400: var(--color-hologram-400);
+$hologram-500: var(--color-hologram-500);
+
+$cream-50: var(--color-cream-50);
+$cream-100: var(--color-cream-100);
+$cream-200: var(--color-cream-200);
+$cream-300: var(--color-cream-300);
+$cream-400: var(--color-cream-400);
+$cream-500: var(--color-cream-500);
+$cream-600: var(--color-cream-600);
+$cream-700: var(--color-cream-700);
+$cream-800: var(--color-cream-800);
+$cream-900: var(--color-cream-900);
+$cream-950: var(--color-cream-950);

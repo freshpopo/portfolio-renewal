@@ -1,0 +1,40 @@
+@use '../variables/variables' as *;
+
+html, body {
+  min-height: 100%;
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.container {
+  flex-grow: 1;
+}
+.section {
+  &.content {
+    max-width: calc(#{$content-xxl} + (#{$content-pd-xl} * 2));
+    padding-inline: $content-pd-sm;
+    margin: 0 auto;
+
+    @media (min-width: $breakpoint-md) { padding-inline: $content-pd-md; }
+    @media (min-width: $breakpoint-lg) { padding-inline: $content-pd-lg; }
+    @media (min-width: $breakpoint-xl) { padding-inline: $content-pd-xl; }
+  }
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 60px 0 40px;
+}
+.section-header-title {
+  font-family: $font-family-en;
+  font-size: 24px;
+  font-weight: 800;
+}
+.section-header-desc {
+  color: $cream-400;
+}

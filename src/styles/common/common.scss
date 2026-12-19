@@ -1,0 +1,83 @@
+@use '../variables/variables' as *;
+
+// Keep the existing utility names, generating them from the Figma palette.
+$utility-colors: (
+  primary: $primary,
+  secondary: $secondary,
+  info: $info,
+  success: $success,
+  warning: $warning,
+  danger: $danger,
+  error: $error,
+  help: $help,
+  cream-50: $cream-50,
+  cream-100: $cream-100,
+  cream-200: $cream-200,
+  cream-300: $cream-300,
+  cream-400: $cream-400,
+  cream-500: $cream-500,
+  cream-600: $cream-600,
+  cream-700: $cream-700,
+  cream-800: $cream-800,
+  cream-900: $cream-900,
+  cream-950: $cream-950,
+);
+
+@each $name, $color in $utility-colors {
+  .text-#{$name} { color: $color; }
+  .bg-#{$name} { background-color: $color; }
+}
+
+.spacer {
+  flex-grow: 1;
+}
+
+.btn-text-link {
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  color: $cream-300;
+  background: transparent;
+  transition: color $transition-time-default;
+
+  &:hover,
+  &:focus-visible {
+    color: $cream-100;
+    text-decoration: underline;
+  }
+}
+
+.label {
+  display: inline-block;
+  position: relative;
+  font-size: 12px;
+
+  &.required::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 2px);
+    right: -10px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: $error;
+  }
+
+  &.x-small { font-size: 10px; }
+  &.small { font-size: 11px; }
+  &.large { font-size: 14px; }
+  &.x-large { font-size: 16px; }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  .section-header + & {
+    margin-top: -24px;
+  }
+}
