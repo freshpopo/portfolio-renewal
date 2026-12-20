@@ -156,6 +156,7 @@
 .work-card-roles {
   display: flex;
   align-items: center;
+  gap: 4px;
 }
 
 .work-card-summary {
@@ -225,6 +226,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  gap: 5px;
 }
 
 .work-detail-spec {

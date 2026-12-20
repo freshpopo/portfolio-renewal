@@ -2,7 +2,7 @@ import Diamond from '../../components/common/Diamond'
 import { workRoles, type WorkRole } from '../../data/workRoles'
 
 const roles = Object.keys(workRoles) as WorkRole[]
-const sizes = ['small', 'default', 'large'] as const
+const sizes = ['xsmall', 'small', 'default', 'large'] as const
 const thicknesses = ['default', 'bold'] as const
 
 export default function DiamondPreview() {

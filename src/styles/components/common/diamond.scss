@@ -24,7 +24,8 @@
     vector-effect: non-scaling-stroke;
   }
 
-  &.small svg { width: 6px; height: 10px; }
+  &.xsmall svg { width: 6px; height: 10px; }
+  &.small svg { width: 8px; height: 13px; }
   &.large svg { width: 16px; height: 26.667px; }
   &.bold .diamond-path { stroke-width: 2px; }
   &.filled .diamond-path { fill-opacity: 1; }

@@ -50,7 +50,7 @@ export default function WorkDetail() {
       <div className="section content work-detail-content">
         <header className="work-detail-heading">
           <div className="work-detail-roles">
-            {project.primaryRoles.map(role => <Diamond key={role} type={role} active size="large" />)}
+            {project.primaryRoles.map(role => <Diamond key={role} type={role} active />)}
           </div>
           <h1>{project.title}</h1>
           <p>{project.subtitle}</p>

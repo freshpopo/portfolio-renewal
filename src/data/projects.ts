@@ -32,7 +32,7 @@ export const projects: readonly Project[] = [
   {
     id: 'skhynix-resource',
     title: 'SK hynix Resource',
-    subtitle: 'SK하이닉스 리소스 프로젝트',
+    subtitle: 'PMS 리소스 기능 추가',
     summary: '기존 디자인 컴포넌트를 활용한 주요 화면 UI 구현 및 사내 프로젝트 소개 콘텐츠 디자인.',
     client: 'SK하이닉스',
     company: '아워콤',
@@ -47,7 +47,7 @@ export const projects: readonly Project[] = [
     collaboration: ['화면기획', '웹퍼블리싱', '개발'],
     responsibilities: ['주요 화면 UI 구현', '공통 컴포넌트 활용', '사내 프로젝트 소개 콘텐츠 디자인'],
     tools: ['VS Code', 'Git', 'Adobe XD'],
-    technologies: ['React', 'Ant Design 기반 하이닉스 라이브러리'],
+    technologies: ['React', 'Ant Design 기반 하이닉스 라이브러리', 'Sass'],
   },
   {
     id: 'portfolio-2019',
@@ -77,10 +77,9 @@ export const projects: readonly Project[] = [
     summary: '다국어 홍보 웹사이트와 앱, 이메일 양식 및 서비스 홍보 콘텐츠를 제작한 프로젝트.',
     client: 'YASSGO',
     company: 'VIASIAGROUP',
-    startDate: '2016',
-    endDate: '2016',
+    startDate: '2015-11',
+    endDate: '2016-02',
     workParts: [
-      { label: '기획', role: 'plan' },
       { label: '디자인', role: 'design' },
       { label: '웹퍼블리싱', role: 'publishing' },
     ],
@@ -203,6 +202,7 @@ export const projects: readonly Project[] = [
     startDate: '2018',
     endDate: '2018',
     workParts: [
+      { label: '기획', role: 'plan' },
       { label: '디자인', role: 'design' },
       { label: '웹퍼블리싱', role: 'publishing' },
     ],
@@ -211,7 +211,7 @@ export const projects: readonly Project[] = [
     collaboration: ['기획', '디자인', '웹퍼블리싱', '개발'],
     responsibilities: ['로고 디자인', '기사 웰컴박스 패키지 디자인', '웹사이트 및 어드민 등록 화면 구성·퍼블리싱'],
     tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Sketch', 'Zeplin', 'Scout-App', 'Brackets', 'VS Code', 'Eclipse'],
-    technologies: ['HTML5', 'CSS3', 'Sass', 'JavaScript', 'PHP', 'Angular', 'Bootstrap', 'WordPress', 'Ionic 3'],
+    technologies: ['HTML5', 'CSS3', 'Sass', 'JavaScript', 'PHP', 'Angular', 'Bootstrap', 'WordPress', 'Ionic 3', 'jQuery'],
     cover: { src: gajahCover, alt: '가자투어 대표 이미지' },
   },
   {
@@ -243,7 +243,7 @@ export const sortedProjects = projects.toSorted((a, b) => {
   return (b.endDate ?? b.startDate).localeCompare(a.endDate ?? a.startDate)
 })
 
-export function formatProjectPeriod(project: Project) {
+export function formatProjectPeriod(project: Pick<Project, 'startDate' | 'endDate'>) {
   const start = project.startDate.replace('-', '.')
   if (project.endDate === project.startDate) return start
   const end = project.endDate?.replace('-', '.') ?? '현재'

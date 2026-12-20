@@ -5,7 +5,7 @@ import { workRoles, type WorkRole } from '../../data/workRoles'
 interface DiamondProps {
   type?: WorkRole | 'default'
   roles?: readonly WorkRole[]
-  size?: 'small' | 'default' | 'large'
+  size?: 'xsmall' | 'small' | 'default' | 'large'
   thickness?: 'default' | 'bold'
   active?: boolean
   filled?: boolean
@@ -46,8 +46,8 @@ export default function Diamond({
       aria-label={isDecorative ? undefined : label}
       aria-hidden={isDecorative || undefined}
     >
-      <svg viewBox="0 0 10 15" aria-hidden="true" focusable="false">
-        <path className="diamond-path" d="M2 7.5L5 2.5L8 7.5L5 12.5L2 7.5Z" />
+      <svg viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path className="diamond-path" d="M6 0L12 10L6 20L0 10Z" />
       </svg>
     </span>
   )
