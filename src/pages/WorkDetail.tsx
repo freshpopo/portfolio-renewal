@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import Diamond from '../components/common/Diamond'
 import ProjectCover from '../components/works/ProjectCover'
-import { formatProjectPeriod, projects } from '../data/projects'
+import WorkNavigation from '../components/works/WorkNavigation'
+import { formatProjectPeriod, sortedProjects } from '../data/projects'
 import { workRoles } from '../data/workRoles'
 import NotFound from './NotFound'
 
@@ -13,7 +14,8 @@ const projectBodies = import.meta.glob<ComponentType>('../content/works/*.mdx', 
 
 export default function WorkDetail() {
   const { projectId } = useParams<{ projectId: string }>()
-  const project = projects.find(item => item.id === projectId)
+  const projectIndex = sortedProjects.findIndex(item => item.id === projectId)
+  const project = sortedProjects[projectIndex]
 
   if (!project) return <NotFound />
 
@@ -65,7 +67,7 @@ export default function WorkDetail() {
         <div className="work-detail-body">
           {ProjectBody ? <ProjectBody /> : <p>{project.summary}</p>}
         </div>
-        <div className="work-detail-navigation"><Link to="/works">Works 목록</Link></div>
+        <WorkNavigation previous={sortedProjects[projectIndex - 1]} next={sortedProjects[projectIndex + 1]} />
       </div>
     </article>
   )

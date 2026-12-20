@@ -1,14 +1,8 @@
 import Diamond from '../components/common/Diamond'
 import WorkCard from '../components/works/WorkCard'
-import { projects } from '../data/projects'
+import { sortedProjects } from '../data/projects'
 
 export default function Works() {
-  const sortedProjects = projects.toSorted((a, b) => {
-    if (!a.endDate && b.endDate) return -1
-    if (a.endDate && !b.endDate) return 1
-    return (b.endDate ?? b.startDate).localeCompare(a.endDate ?? a.startDate)
-  })
-
   return (
     <section className="section content works-page">
       <div className="section-header">

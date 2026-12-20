@@ -237,6 +237,12 @@ export const projects: readonly Project[] = [
   },
 ]
 
+export const sortedProjects = projects.toSorted((a, b) => {
+  if (!a.endDate && b.endDate) return -1
+  if (a.endDate && !b.endDate) return 1
+  return (b.endDate ?? b.startDate).localeCompare(a.endDate ?? a.startDate)
+})
+
 export function formatProjectPeriod(project: Project) {
   const start = project.startDate.replace('-', '.')
   if (project.endDate === project.startDate) return start
